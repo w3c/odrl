@@ -1218,6 +1218,10 @@ A prohibition may include an <a href="https://www.w3.org/TR/odrl-model/#duty-pro
 <section id="sectionObligations">	
 <h2>Sematics of Obligations</h2> 	
 
+An obligation MUST have one assignee property value of type Party.  
+
+ODL VERSION TO BE DELETED
+	
     In ODRL 2.2., an Obligation that belongs to the <code>odrl:Duty</code> class (it would be better to have an <code>odrl:Obligation</code> class) is <b>active</b> (its action,  
     with all refinements satisfied, should be perfomed) if all constraints of the Rule are satisfied, otherwise it is <b>inactive</b>.<br> 
     An active Obligation becomes:
@@ -1226,6 +1230,9 @@ A prohibition may include an <a href="https://www.w3.org/TR/odrl-model/#duty-pro
     <li> <b>violated</b> when the regulated action with all refinements satisfied can no longer be performed; </li>
     <li> <b>not-set</b> when the regulated action with all refinements satisfied can be performed but has not been so far. </li>
     </ul>
+
+	END TO BE DELETED 
+	
     An obligation may include an <code>odrl:consequence</code> of not fulfilling that obligation. <br><br>
 
     <!--<b>Problem</b>: reasoning about deadline.-->
