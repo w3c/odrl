@@ -374,6 +374,8 @@ i.e., the <code>RequestParameter</code>. The following properties are available 
             <li>An <code>odrl:Agreement</code> policy must be considered by an ODRL Evaluator as any other <code>odrl:Set</code> policy. It represents the accord between (<i>at least</i>) one <code>odrl:Assigner</code> and a <code>odrl:Assignee</code>. An instance of <code>odrl:Agreement</code> may have a way for the <code>odrl:Assigner</code> to trace to its related <code>odrl:Offer</code>.</li>
         </ul>
 
+<p>The following semantics assumes that all values required to calculate the conditions are known.".</p>  
+	
 	<p>Before providing the semantics of an ODRL Policy that may contain one or more Rules, 
 	we have to provide the semantics of the different types of ODRL Rules: <code>odrl:Permission</code>, <code>odrl:Prohibition</code> and <code>odrl:Duty</code> (Condition and Obligation 
 		see <a href="https://w3c.github.io/odrl/formal-semantics/#terminology">Terminology</a>).</p>
@@ -1218,9 +1220,9 @@ A prohibition may include an <a href="https://www.w3.org/TR/odrl-model/#duty-pro
 <section id="sectionObligations">	
 <h2>Sematics of Obligations</h2> 	
 
-An obligation MUST have one assignee property value of type Party.  
-
-ODL VERSION TO BE DELETED
+An obligation, in order to be evaluated, MUST have one assignee property value of type Party.  
+  
+ODL VERSION TO BE DELETED  
 	
     In ODRL 2.2., an Obligation that belongs to the <code>odrl:Duty</code> class (it would be better to have an <code>odrl:Obligation</code> class) is <b>active</b> (its action,  
     with all refinements satisfied, should be perfomed) if all constraints of the Rule are satisfied, otherwise it is <b>inactive</b>.<br> 
@@ -1229,9 +1231,9 @@ ODL VERSION TO BE DELETED
     <li> <b>fulfilled</b> when the regulated action with all refinements satisfied is performed; </li>
     <li> <b>violated</b> when the regulated action with all refinements satisfied can no longer be performed; </li>
     <li> <b>not-set</b> when the regulated action with all refinements satisfied can be performed but has not been so far. </li>
-    </ul>
-
-	END TO BE DELETED 
+    </ul>   
+    
+	END TO BE DELETED   
 	
     An obligation may include an <code>odrl:consequence</code> of not fulfilling that obligation. <br><br>
 
