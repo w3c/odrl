@@ -10,7 +10,12 @@ The ZOOM meeting connection URL  and password to access is [here](https://lists.
 
 #### 2026 
 
-Mon 7 December 2026 (RI)  
+[Mon 7 December 2026](2026/meeting-2026-12-07.md)  
+
+#### 2027
+
+Mon 01 February 2027  
+
 
 ## Past Meeting Notes
 
