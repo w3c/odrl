@@ -6,11 +6,11 @@ Policy D2 is policy A2 with its own identifiers and one more Constraint, `purpos
 
 | D21 | Current semantics | Proposal |
 |---|---|---|
-| Constraint D2-1 (`dateTime` `lt` 2025-01-01) | not covered: the page has no semantics for the operands of a LogicalConstraint; the comparison alone gives not-satisfied | not-satisfied |
-| Constraint D2-2 (`purpose` `eq` `ex:marketing`) | not covered: an operand of a LogicalConstraint; its value is also given nowhere | unknown |
-| LogicalConstraint D2-and | not covered: the page has no semantics for a LogicalConstraint | not-satisfied, whatever the purpose is |
-| Prohibition D2, activation state | not covered: its only Constraint is a LogicalConstraint | inactive |
+| Constraint D2-1 (`dateTime` `lt` 2025-01-01) | an operand of a LogicalConstraint, not on the page; the comparison alone gives not-satisfied | not-satisfied |
+| Constraint D2-2 (`purpose` `eq` `ex:marketing`) | no result defined: its value is given nowhere | unknown |
+| LogicalConstraint D2-and | not on the page; `and` between a known and an unknown value is not defined | not-satisfied, whatever the purpose is |
+| Prohibition D2, activation state | no result defined: it depends on the LogicalConstraint | inactive |
 | Action, target and party (`typeReport`, `targetReport`, `partyReport`) | true, true, true | true, true, true |
-| `archive` by `assignee:55` of `photoAlbum:55`, control state | not covered: it depends on the activation state | not-prohibited |
+| `archive` by `assignee:55` of `photoAlbum:55`, control state | no result defined | not-prohibited |
 
 The result is the same for every value the purpose may turn out to have, so the proposal reports it as definite.
