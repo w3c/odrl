@@ -1,0 +1,57 @@
+{
+  "@context": {
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "ex": "https://ex.org/",
+    "report": "http://example.com/report/temp/",
+    "dct": "http://purl.org/dc/terms/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@id": "http://example.com/policy-report/D31",
+  "@type": "report:PolicyReport",
+  "dct:created": {
+    "@value": "2026-12-05T09:00:00.000Z",
+    "@type": "xsd:dateTime"
+  },
+  "report:policy": "http://example.com/policy/D3",
+  "report:evaluationRequest": "http://example.com/policy/evaluationrequest/D31",
+  "report:sotw": "https://ex.org/D31",
+  "report:ruleReport": {
+    "@id": "http://example.com/policy-report/D31/prohibition/D3",
+    "@type": "report:ProhibitionReport",
+    "report:rule": "http://example.com/prohibition/D3",
+    "report:constraintReport": {
+      "@id": "http://example.com/policy-report/D31/constraint/D3-or",
+      "@type": "report:ConstraintReport",
+      "report:constraint": "http://example.com/constraint/D3-or",
+      "report:action": "http://www.w3.org/ns/odrl/2/archive",
+      "report:satisfactionState": "report:satisfied",
+      "report:constraintReport": [
+        {
+          "@id": "http://example.com/policy-report/D31/constraint/D3-1",
+          "@type": "report:ConstraintReport",
+          "report:constraint": "http://example.com/constraint/D3-1",
+          "report:action": "http://www.w3.org/ns/odrl/2/archive",
+          "report:satisfactionState": "report:satisfied"
+        },
+        {
+          "@id": "http://example.com/policy-report/D31/constraint/D3-2",
+          "@type": "report:ConstraintReport",
+          "report:constraint": "http://example.com/constraint/D3-2",
+          "report:action": "http://www.w3.org/ns/odrl/2/archive",
+          "report:satisfactionState": "report:unknown"
+        }
+      ]
+    },
+    "report:activationState": "report:active",
+    "report:actionReport": {
+      "@id": "http://example.com/policy-report/D31/request-action",
+      "@type": "report:ActionReport",
+      "report:ruleAction": "http://www.w3.org/ns/odrl/2/archive",
+      "report:evaluatedAction": "http://www.w3.org/ns/odrl/2/archive",
+      "report:typeReport": true,
+      "report:targetReport": true,
+      "report:partyReport": true
+    },
+    "report:controlState": "report:prohibited"
+  }
+}
