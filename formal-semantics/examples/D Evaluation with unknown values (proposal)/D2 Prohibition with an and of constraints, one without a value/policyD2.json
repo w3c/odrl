@@ -1,0 +1,46 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/odrl.jsonld",
+    {
+      "ex": "https://ex.org/"
+    }
+  ],
+  "@type": "Agreement",
+  "uid": "http://example.com/policy/D2",
+  "prohibition": [
+    {
+      "@id": "http://example.com/prohibition/D2",
+      "target": "http://example.com/photoAlbum:55",
+      "action": "archive",
+      "assigner": "http://example.com/MyPix:55",
+      "assignee": "http://example.com/assignee:55",
+      "constraint": [
+        {
+          "@id": "http://example.com/constraint/D2-and",
+          "@type": "LogicalConstraint",
+          "and": {
+            "@list": [
+              {
+                "@id": "http://example.com/constraint/D2-1",
+                "leftOperand": "dateTime",
+                "operator": "lt",
+                "rightOperand": {
+                  "@value": "2025-01-01",
+                  "@type": "xsd:date"
+                }
+              },
+              {
+                "@id": "http://example.com/constraint/D2-2",
+                "leftOperand": "purpose",
+                "operator": "eq",
+                "rightOperand": {
+                  "@id": "ex:marketing"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
