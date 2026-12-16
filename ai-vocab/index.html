@@ -648,7 +648,7 @@ This ODRL Profile addresses this gap by defining a set of actions  tailored to A
 </pre>
 </div>
 
- <p>The asset (dataset3) maybe used for all Artificial Intelligence actions in Europe, but must not be used for AI Augmentation in Italy. </p>
+ <p>The asset (dataset3) maybe used for all Artificial Intelligence actions in Europe (Q46), but must not be used for AI Augmentation in Italy (Q38). </p>
  <p>Note that the <i>conflict</i> property is set to <b>prohibit</b> to ensure that "AI Augmentation" is overridden in the "Artificial Intelligence" action hierarchy.</p>
 
   <div class="example">
@@ -660,21 +660,21 @@ This ODRL Profile addresses this gap by defining a set of actions  tailored to A
   "profile": "https://w3c.github.io/odrl/ai-vocab/",
   "uid": "http://example.org/policy/003",
   "assigner": "urn:example:dataset-owner",
-  "conflict": "prohibit",
+  "conflict": "odrl:prohibit",
   "target": "http://example.org/asset/dataset2",
   "permission": [{
         "action": "odrl:ai",
         "constraint": [{
-           "leftOperand": "spatial",
-           "operator": "eq",
+           "leftOperand": "odrl:spatial",
+           "operator": "odrl:eq",
            "rightOperand":  "https://www.wikidata.org/wiki/Q46"
          }]
     }],
   "prohibition": [{
       "action": "odrl:ai-augment",
       "constraint": [{
-           "leftOperand": "spatial",
-           "operator": "eq",
+           "leftOperand": "odrl:spatial",
+           "operator": "odrl:eq",
            "rightOperand":  "https://www.wikidata.org/wiki/Q38"
         }]
   }]
@@ -689,7 +689,7 @@ This ODRL Profile addresses this gap by defining a set of actions  tailored to A
 		<h2>TDM Reservation Example</h2>
 
          <p>The TDM Reservation use case centres around the assigner "reserving" their "rights" for "data mining" actions over their asset(s), and to specify that such rights maybe available in consultation with the assigner/owner (in the future).</p>
-         <p>The owner (assigner) makes an Offer for use of the asset (dataset8) specifically allowing data-mining with a duty (an obligation) to obtain prior consent (from  the consentingParty) before the policy can be used (the constraint)."</p>
+         <p>The owner (assigner) makes an Offer for use of the asset (dataset8) specifically allowing data-mining - for research and development purposes only (the purpose constraint) - with a duty (an obligation) to obtain prior consent (from the consentingParty) before the policy can be used (the policyUsage constraint)."</p>
 
   <div class="example">
 
@@ -700,15 +700,20 @@ This ODRL Profile addresses this gap by defining a set of actions  tailored to A
   "profile": "https://w3c.github.io/odrl/ai-vocab/",
   "uid": "http://example.org/policy/008",
   "assigner": "urn:example:dataset-owner",
-  "consentingParty": "urn:example:dataset-licensor",
   "target": "http://example.org/asset/dataset8",
   "permission": [{
       "action": "odrl:data-mining",
+      "constraint": [{
+          "leftOperand": "odrl:purpose",
+          "operator": "odrl:eq",
+          "rightOperand": "https://w3id.org/dpv#ResearchAndDevelopment"
+      }],
       "duty": [{
-        "action": "obtainConsent",
+        "action": "odrl:obtainConsent",
+        "consentingParty": "urn:example:dataset-licensor",
         "constraint": [{
-                "leftOperand": "event",
-                "operator": "lt",
+                "leftOperand": "odrl:event",
+                "operator": "odrl:lt",
                 "rightOperand": { "@id": "odrl:policyUsage" }
             }]
         }]
