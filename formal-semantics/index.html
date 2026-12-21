@@ -161,22 +161,22 @@ When the <b>ODRL Evaluator</b> evaluates Permissions, it is expected to work in 
 <section id="terminology">
 <h3>Terminology</h3>
         <ul>
-            <li><b>Condition</b>. An instance of the class <code>odrl:Duty</code> represents a <b>Condition</b> for a <code>odrl:Permission</code>
+            <li><b>Condition</b>. An instance of the class <code>odrl:Duty</code> represents a <b>Condition</b> for an <code>odrl:Permission</code>
             when the <code>odrl:Permission</code> refers to it by means of the <code>odrl:duty</code> property.
             </li>
 
-            <li><b>Consequence</b>. An instance of the class <code>odrl:Duty</code> represents a <b>Consequence</b> for a <code>odrl:Duty</code> 
+            <li><b>Consequence</b>. An instance of the class <code>odrl:Duty</code> represents a <b>Consequence</b> for an <code>odrl:Duty</code> 
                     when the <code>odrl:Duty</code> refers to it by means of the <code>odrl:consequence</code> property. </li>
             
-            <li><b>Constraint</b>. An instance of the class <code>odrl:Constraint</code> is a <b>Constraint</b> of a <code>odrl:Rule</code> when the rule refers to it by means of the <code>odrl:constraint</code> property.</li>             
+            <li><b>Constraint</b>. An instance of the class <code>odrl:Constraint</code> is a <b>Constraint</b> of an <code>odrl:Rule</code> when the rule refers to it by means of the <code>odrl:constraint</code> property.</li>             
             
-            <li><b>Obligation</b>. An instance of the class <code>odrl:Duty</code> is an <b>Obligation</b> of a <code>odrl:Policy</code> 
+            <li><b>Obligation</b>. An instance of the class <code>odrl:Duty</code> is an <b>Obligation</b> of an <code>odrl:Policy</code> 
             when the <code>odrl:Policy</code> refers to it by means of the <code>odrl:obligation</code> property. 
 
             <li><b>Refinement</b>. An instance of the class <code>odrl:Constraint</code> is a <b>Refinement</b> when an <code>odrl:Action</code>, 
 	<code>odrl:AssetCollection</code> or <code>odrl:PartyCollection</code> refers to it by means of the <code>odrl:refinement</code> property. </li>
 
-            <li><b>Remedy</b>. An instance of the class <code>odrl:Duty</code> represents a <b>Remedy</b> for a <code>odrl:Prohibition</code> 
+            <li><b>Remedy</b>. An instance of the class <code>odrl:Duty</code> represents a <b>Remedy</b> for an <code>odrl:Prohibition</code> 
                     when the <code>odrl:Prohibition</code> refers to it by means of the <code>odrl:remedy</code> property. </li>
 
         </ul>
@@ -209,7 +209,7 @@ The ODRL Evaluator uses as <b>input</b>:
 <h3>State of the World</h3>
      <p><!-- state of the world --> 
        The ODRL Evaluator requires a formal representation of the <b>state of the world</b>.
-       The state of the world specifies knowledge representing real-world information that are required for the evaluation 
+       The state of the world specifies knowledge representing real-world information that is required for the evaluation 
 	   of ODRL Policies. For example, a certain state of the world may include the performed actions. In this document, 
 	we aim to provide a minimal set of information that needs to be represented in the State of the World:
         <ul>
@@ -247,7 +247,7 @@ i.e., the <code>RequestParameter</code>. The following properties are available 
                 in case a requested/attempted action is neither permitted nor prohibited by the Policy input.
             </p>
             <p>
-                In this case, the behaviour input can have three values:
+                In this case, the behaviour input can have two values:
             </p>
             <ul>
                 <li><code>open</code>: in case of an open system, anything that is not prohibited is permitted;</li>
@@ -369,9 +369,9 @@ i.e., the <code>RequestParameter</code>. The following properties are available 
             There are three ODRL Policy subclasses (Agreement, Offer, Set), plus four non-normative ODRL Policy subclasses (Assertion, Privacy, Request, Ticket). Direct instances of the <code>odrl:Policy</code> class must be understood as policy <code>odrl:Set</code> policies. This subsection describes how these policies are to be understood in relation to semantics.
         </p>
         <ul>
-            <li>A <code>odrl:Set</code> policy must be considered by an ODRL Evaluator. The <code>odrl:Set</code> is not necessarily linked to <code>odrl:Offer</code> nor <code>odrl:Agreement</code>.<br></li>
+            <li>An <code>odrl:Set</code> policy must be considered by an ODRL Evaluator. The <code>odrl:Set</code> is not necessarily linked to <code>odrl:Offer</code> nor <code>odrl:Agreement</code>.<br></li>
             <li>An <code>odrl:Offer</code> policy must not be considered by an ODRL Evaluator. It is created by an <code>odrl:Assigner</code> as a mere proposition.</li>
-            <li>An <code>odrl:Agreement</code> policy must be considered by an ODRL Evaluator as any other <code>odrl:Set</code> policy. It represents the accord between (<i>at least</i>) one <code>odrl:Assigner</code> and a <code>odrl:Assignee</code>. An instance of <code>odrl:Agreement</code> may have a way for the <code>odrl:Assigner</code> to trace to its related <code>odrl:Offer</code>.</li>
+            <li>An <code>odrl:Agreement</code> policy must be considered by an ODRL Evaluator as any other <code>odrl:Set</code> policy. It represents the accord between (<i>at least</i>) one <code>odrl:Assigner</code> and an <code>odrl:Assignee</code>. An instance of <code>odrl:Agreement</code> may have a way for the <code>odrl:Assigner</code> to trace to its related <code>odrl:Offer</code>.</li>
         </ul>
 
 <p>The following semantics assumes that all values required to calculate the conditions are known.</p>  
@@ -464,7 +464,7 @@ For more information read here: <a href="https://github.com/w3c/odrl/blob/master
 	In ODRL 2.2 a Permission can be limited by duties, like making a payment, we call these <b>Conditions</b>.
 	It can also be limited by <b>Constraints</b> (in time, in space, etc.). 
         In addition, the definition of the permitted action, the asset, and the party collection can be refined with <b>Refinements</b>. 
-        The evaluation of these Conditions (duties) and Constraints determine whether the Permission is active 
+        The evaluation of these Conditions (duties) and Constraints determines whether the Permission is active 
 	(i.e., it permits the performance of an action that belongs to the class of actions regulated by the permission
 	with the correct target and assignee, when it is specified, and that satisfies all the refinements) or not.  
 </p>
@@ -574,7 +574,7 @@ following conditions hold:</p>
 	</ol>
  <p>An active Condition that is not fulfilled is <b>not-set</b></p>
 
-<p>A Condition (Duty) may include a 
+<p>A Condition (Duty) may include an 
 <a href="https://www.w3.org/TR/odrl-model/#duty-conseq"><code>odrl:consequence</code></a>.</p>
 
 		
@@ -690,7 +690,7 @@ following conditions hold:</p>
         </p>
         <p>
             The example below (which is similar to <a href="https://www.w3.org/TR/odrl-model/#constraint-action">Example 14</a> in the ODRL 
-	    Information Model 2.2) allows the target asset <code>document:1234</code> to be printed and also include a refinement indicating 
+	    Information Model 2.2) allows the target asset <code>document:1234</code> to be printed and also includes a refinement indicating 
 	    that the resolution of the printing action must be less than or equal to 1200 dpi. The permission is granted by the organization 
 	    <code>party:616</code>.
         </p>
@@ -1071,7 +1071,7 @@ following conditions hold:</p>
             <li>All the existing Constraints of the Prohibition are <b>satisfied</b> by the evaluated action <code>a</code>;</li>      
         </ol>
 
-	<p>A Prohibition may include a 
+	<p>A Prohibition may include an 
 <a href="https://www.w3.org/TR/odrl-model/#duty-prohib"><code>odrl:remedy</code></a>.</p>
 
 <b>ODL VERSION TO BE DELETED</b><br>
