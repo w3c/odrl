@@ -143,7 +143,7 @@ When the <b>ODRL Evaluator</b> evaluates Permissions, it is expected to work in 
 
                      <tr>
         <td>cc</td>
-        <td>https://creativecommons.org/ns#</td>
+        <td>http://creativecommons.org/ns#</td>
         <td><a href="https://creativecommons.org/ns#">creativecommons.org</a></td>
       </tr>
 
@@ -263,7 +263,7 @@ i.e., the <code>RequestParameter</code>. The following properties are available 
 			An ODRL Evaluator produces an <b>Evaluation Report</b> as output. It represents a formal description of the
 			results of computing for every rule inside a policy:
 			<ol>
-			<li>If an action <code>a</code>, in the Evaluation Request, complies with a Permission (i.e it is permitted by the Permission) 
+			<li>If an action <code>a</code>, in the Evaluation Request, complies with a Permission (i.e. it is permitted by the Permission) 
 				in a given state of the world <code>S</code>;</li>
 			<li>If an action <code>a</code>, in the Evaluation Request, complies with a Prohibition in a given state of the world <code>S</code> (i.e. it is
 				not prohibited by the Prohibition), otherwise action <code>a</code> is prohibited by the Prohibition;</li>	
@@ -278,11 +278,11 @@ i.e., the <code>RequestParameter</code>. The following properties are available 
 			<ol>
 				<li>The <code>PolicyReport</code> has the following properties:
 					<ul>
-					<li><code>created</code>: the istant of time when the report is created;</li>
+					<li><code>created</code>: the instant of time when the report is created;</li>
 					<li><code>policy</code>: a reference to the Policy that is evaluated;</li>
 					<li><code>evaluationRequest</code>: a reference to the Evaluation Request with action <code>a</code>;</li>
 					<li><code>sotw</code>: a reference to the state of the world <code>S</code>;</li>
-					<li><code>behaviour </code>: open or closed (the defaul value is closed);</li>						
+					<li><code>behaviour </code>: open or closed (the default value is closed);</li>						
 					<li><code>result</code>: <i>pending to be written</i>;</li>	
 					<li><code>ruleReport</code>: a <code>RuleReport</code> for every rule inside the policy;</li>		
 					</ul>
@@ -295,7 +295,7 @@ i.e., the <code>RequestParameter</code>. The following properties are available 
 					<li><code>activationState</code>: the value of the activation state of the rule, 
 							it can be <b>inactive</b> or <b>active</b>.</li>
 					<li><code>actionReport</code>: the <code>ActionReport</code> for representing the satisfaction of the action type,
-							the target, the assegnee (when it is specified) and the refinements (when they are specified) 
+							the target, the assignee (when it is specified) and the refinements (when they are specified) 
 							of the Rule;</li>
 				</ul>
 				</li>
@@ -336,7 +336,7 @@ i.e., the <code>RequestParameter</code>. The following properties are available 
 				<ul>
 					<li><code>fulfillingAction</code>: the action <code>a2</code> in state <code>S</code> that fulfills the <code>Condition</code> (duty);</li>
 					<li><code>deonticState</code>: the result of the evaluation of the condition, it can be
-					<b>fullfilled</b> (the Condition is fulfilled by action <code>a2</code> in state <code>S</code>) or 
+					<b>fulfilled</b> (the Condition is fulfilled by action <code>a2</code> in state <code>S</code>) or 
 					<b>not-set</b>.</li>
 				</ul>
 			</li>
@@ -366,7 +366,7 @@ i.e., the <code>RequestParameter</code>. The following properties are available 
     <section id="sectionPolicies">	
         <h2>Semantics of Policies</h2>	
         <p> <!-- Subclasses of policies -->
-            There are three ODRL Policy subclasses (Agreement, Offer, Set), plus four non-normative ODRL Policy subclasses (Assertion, Privacy, Request, Ticket). Direct instances of the <code>odrl:Policy</code> class must be understood as policy <code>odrl:Set</code> policies. This subsection describes how are these policies to be understood in relation to semantics.
+            There are three ODRL Policy subclasses (Agreement, Offer, Set), plus four non-normative ODRL Policy subclasses (Assertion, Privacy, Request, Ticket). Direct instances of the <code>odrl:Policy</code> class must be understood as policy <code>odrl:Set</code> policies. This subsection describes how these policies are to be understood in relation to semantics.
         </p>
         <ul>
             <li>A <code>odrl:Set</code> policy must be considered by an ODRL Evaluator. The <code>odrl:Set</code> is not necessarily linked to <code>odrl:Offer</code> nor <code>odrl:Agreement</code>.<br></li>
@@ -374,7 +374,7 @@ i.e., the <code>RequestParameter</code>. The following properties are available 
             <li>An <code>odrl:Agreement</code> policy must be considered by an ODRL Evaluator as any other <code>odrl:Set</code> policy. It represents the accord between (<i>at least</i>) one <code>odrl:Assigner</code> and a <code>odrl:Assignee</code>. An instance of <code>odrl:Agreement</code> may have a way for the <code>odrl:Assigner</code> to trace to its related <code>odrl:Offer</code>.</li>
         </ul>
 
-<p>The following semantics assumes that all values required to calculate the conditions are known.".</p>  
+<p>The following semantics assumes that all values required to calculate the conditions are known.</p>  
 	
 	<p>Before providing the semantics of an ODRL Policy that may contain one or more Rules, 
 	we have to provide the semantics of the different types of ODRL Rules: <code>odrl:Permission</code>, <code>odrl:Prohibition</code> and <code>odrl:Duty</code> (Condition and Obligation 
@@ -558,7 +558,7 @@ following conditions hold:</p>
 <!-- A Condition (duty) is <b>fulfilled</b> if and only if:--> 
 	<ol>
 	    <li>The Condition (duty) is <b>active</b>;</li>
-	    <li><b>There exist</b> an action <code>a2</code> in the state of the world <code>S</code> that belongs the class of 
+	    <li><b>There exists</b> an action <code>a2</code> in the state of the world <code>S</code> that belongs to the class of 
 		actions regulated by the Condition (duty);</li> 
 		<li>Such an action, <code>a2</code>, is performed <b>before</b> the evaluated action <code>a</code></li>
 		<!--There exist a performed action in the state of the world that belongs the class of actions regulated by the Condition	    
@@ -706,7 +706,7 @@ following conditions hold:</p>
     "action": [{
        	"rdf:value": { "@id": "odrl:print" },
         "refinement": [{
-            "@id": "http://example.com/refinement/B1"
+            "@id": "http://example.com/refinement/B1",
             "leftOperand": "resolution",
             "operator": "lteq",
             "rightOperand": { "@value": "1200", "@type": "xsd:integer" },
@@ -846,7 +846,7 @@ following conditions hold:</p>
 	The <b>class of actions</b> regulated by this Permission is <code>play</code> of the file <code>music:1999.mp3</code> 
 	(the <code>odrl:target</code>) by the assignee of the permission, i.e. <code>party:billie</code>.</p>
 	
-	<p>The condition (duty) have to be evaluated first. <code>condition:1</code> does not have Constraints, so it is never inactive. 
+	<p>The condition (duty) has to be evaluated first. <code>condition:1</code> does not have Constraints, so it is never inactive. 
 	It starts to be <b>active</b> and it is <b>fulfilled</b> when in the state of the world there is a representation of a performed 
 	action that matches with the class of actions described in the <code>condition:1</code>. 
 	The <b>class of actions</b> regulated by <code>condition:1</code> is <code>compensate</code> of a <code>payAmount</code> equal to <code>5 euro</code>, and 
@@ -965,7 +965,7 @@ by the assignee of the permission, i.e. <code>party:billie</code>.</p>
 it starts to be <b>inactive</b> and it becomes <b>active</b> when its Constraints are all satisfied, i.e. it is a Sunday 
 (for expressing this constraint an external vocabulary with the leftOperand <code>ex:dayOfWeek</code> is used). 
 An active Condition is <b>fulfilled</b> when in the state of the world there is a representation 
-	of an performed action that matches with the class of actions described in the Condition.</p>
+	of a performed action that matches with the class of actions described in the Condition.</p>
        
 <!-- <p>The permission can be evaluated as follows: <br>
 	If the Condition is inactive (its Constraint is not satisfied), the Permission is active. <br>
@@ -1100,7 +1100,7 @@ A prohibition may include an <a href="https://www.w3.org/TR/odrl-model/#duty-pro
             <b>Example description</b>
         </p>
         <p> 
-            This is example is similar to <a href="https://www.w3.org/TR/odrl-model/#prohibition">Example 19</a> in the Information 
+            This example is similar to <a href="https://www.w3.org/TR/odrl-model/#prohibition">Example 19</a> in the Information 
             Model, with the differences that it has not a related permission and it has a Constraint. In this case, there is a prohibition that is constrained by a constraint.
             The policy below is a formal Agreement between two parties (the assigner and the assignee) that the action of archiving the specified digital asset is prohibited.
             The prohibition is specifically active before the first day of 2025.
@@ -1218,7 +1218,7 @@ A prohibition may include an <a href="https://www.w3.org/TR/odrl-model/#duty-pro
 </section>
 
 <section id="sectionObligations">	
-<h2>Sematics of Obligations</h2> 	
+<h2>Semantics of Obligations</h2> 	
 
 An obligation, in order to be evaluated, MUST have one assignee property value of type Party.  
   
@@ -1244,7 +1244,7 @@ ODL VERSION TO BE DELETED
             <b>Example description</b>
         </p>    
         <p>
-            This example of derived from <a href="https://www.w3.org/TR/odrl-model/#duty-policy">Example 20</a> in the Information Model. 
+            This example is derived from <a href="https://www.w3.org/TR/odrl-model/#duty-policy">Example 20</a> in the Information Model. 
             It describes an obligation that is not constrained by a Constraint. The policy below is a formal Agreement between two parties (the assigner and the assignee) that the action to compensate 
             the assigner for a payment amount of EU500.00 is obliged.
         </p>	
