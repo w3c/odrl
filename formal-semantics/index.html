@@ -370,8 +370,8 @@ i.e., the <code>RequestParameter</code>. The following properties are available 
         </p>
         <ul>
             <li>An <code>odrl:Set</code> policy must be considered by an ODRL Evaluator. The <code>odrl:Set</code> is not necessarily linked to <code>odrl:Offer</code> nor <code>odrl:Agreement</code>.<br></li>
-            <li>An <code>odrl:Offer</code> policy must not be considered by an ODRL Evaluator. It is created by an <code>odrl:Assigner</code> as a mere proposition.</li>
-            <li>An <code>odrl:Agreement</code> policy must be considered by an ODRL Evaluator as any other <code>odrl:Set</code> policy. It represents the accord between (<i>at least</i>) one <code>odrl:Assigner</code> and an <code>odrl:Assignee</code>. An instance of <code>odrl:Agreement</code> may have a way for the <code>odrl:Assigner</code> to trace to its related <code>odrl:Offer</code>.</li>
+            <li>An <code>odrl:Offer</code> policy must not be considered by an ODRL Evaluator. It is created by an <code>odrl:assigner</code> as a mere proposition.</li>
+            <li>An <code>odrl:Agreement</code> policy must be considered by an ODRL Evaluator as any other <code>odrl:Set</code> policy. It represents the accord between (<i>at least</i>) one <code>odrl:assigner</code> and an <code>odrl:assignee</code>. An instance of <code>odrl:Agreement</code> may have a way for the <code>odrl:assigner</code> to trace to its related <code>odrl:Offer</code>.</li>
         </ul>
 
 <p>The following semantics assumes that all values required to calculate the conditions are known.</p>  
